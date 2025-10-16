@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+
+<h2>Manage your books</h2>
+
+<div class="container">
+  <h3>Search Book</h3>
+  <form action="/search" method="get">
+    <input type="text" name="query" placeholder="Enter book title or author" />
+    <button type="submit">Search</button>
+  </form>
+
+  <h3>All Books</h3>
+  <% if (!books || books.length === 0) { %>
+    <p>No books added yet!</p>
+  <% } else { %>
+    <table border="1" cellpadding="8">
+      <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Rating</th>
+        <th>Actions</th>
+      </tr>
+      <% books.forEach(book => { %>
+        <tr>
+          <td><%= book.title %></td>
+          <td><%= book.author %></td>
+          <td><%= book.rating %></td>
+          <td>
+            <a href="/detail/<%= book.id %>">View</a>
+            <a href="/edit/<%= book.id %>">Edit</a>
+            <a href="/delete/<%= book.id %>">Delete</a>
+          </td>
+        </tr>
+      <% }) %>
+    </table>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>

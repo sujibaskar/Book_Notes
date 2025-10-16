@@ -1,0 +1,32 @@
+<%- include('partials/header') %>
+
+<h2>Book Details</h2>
+
+<div class="book-details">
+  <img
+    src="<%= book.cover_url || 'https://via.placeholder.com/150' %>"
+    alt="Book Cover"
+  />
+  <h3><%= book.title %></h3>
+  <p><strong>Author:</strong> <%= book.author %></p>
+  <p><strong>Rating:</strong> <%= book.rating %></p>
+  <p><strong>Notes:</strong> <%= book.notes %></p>
+  <p><strong>Date Read:</strong>
+    <%= book.date_read ? book.date_read.toDateString() : 'N/A' %>
+  </p>
+
+  <div class="actions">
+    <a href="/edit/<%= book.id %>">Edit</a>
+    <form
+      action="/delete/<%= book.id %>"
+      method="post"
+      style="display: inline"
+    >
+      <button type="submit" onclick="return confirm('Are you sure?')">
+        Delete
+      </button>
+    </form>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
